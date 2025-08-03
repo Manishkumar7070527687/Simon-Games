@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .input-wrapper {
+      position: relative;
+      width: 250px;
+      margin: 20px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 35px 10px 10px;
+      font-size: 16px;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #aaa;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-btn:hover {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="input-wrapper">
+    <input type="text" id="myInput" placeholder="Type something..." />
+    <span class="clear-btn" id="clearBtn">&times;</span>
+  </div>
+
+  <script>
+    const input = document.getElementById("myInput");
+    const clearBtn = document.getElementById("clearBtn");
+
+    input.addEventListener("input", () => {
+      clearBtn.style.display = input.value ? "block" : "none";
+    });
+
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      clearBtn.style.display = "none";
+      input.focus();
+    });
+  </script>
+
+</body>
+</html>
